@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0f">
+<title>SEMOCHKA — Digital Space</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090b0f;
+ color:#f1f3f6;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(ellipse at 50% 0%,#343b4840,transparent 55%),
+ radial-gradient(ellipse at 100% 80%,#737e9210,transparent 50%);
+ pointer-events:none;
+ z-index:-1;
+}
+header{
+ height:75px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 6%;
+ border-bottom:1px solid #ffffff16;
+ background:#11151bd9;
+ backdrop-filter:blur(20px);
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.logo{
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:5px;
+ background:linear-gradient(120deg,#fff,#77808e,#fff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.status{
+ color:#9ca6b5;
+ font-size:11px;
+ letter-spacing:2px;
+}
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:65px 6% 80px;
+}
+.eyebrow{
+ color:#929eae;
+ font-size:11px;
+ letter-spacing:5px;
+}
+h1{
+ font-size:clamp(38px,8vw,76px);
+ letter-spacing:-3px;
+ margin:18px 0;
+ background:linear-gradient(110deg,#fff 10%,#aeb7c5 45%,#555e6b 75%,#fff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.subtitle{
+ color:#929ba9;
+ font-size:15px;
+ line-height:1.7;
+ max-width:520px;
+}
+.line{
+ height:1px;
+ background:linear-gradient(90deg,transparent,#9da8b9,transparent);
+ margin:45px 0;
+}
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:22px;
+}
+.section-head h2{
+ font-size:18px;
+ letter-spacing:3px;
+}
+.count{color:#818c9c;font-size:12px}
+.carousel{
+ display:flex;
+ gap:20px;
+ overflow-x:auto;
+ padding:15px 3px 30px;
+ scroll-snap-type:x mandatory;
+ scrollbar-width:thin;
+ scrollbar-color:#59616e #171b22;
+}
+.catalog{
+ flex:0 0 245px;
+ height:315px;
+ border-radius:20px;
+ padding:23px;
+ position:relative;
+ overflow:hidden;
+ cursor:pointer;
+ scroll-snap-align:center;
+ background:
+ linear-gradient(145deg,#59616b,#202630 38%,#080b10 85%);
+ border:1px solid #c5d0df65;
+ box-shadow:inset 0 1px 2px #ffffff70,
+ 0 15px 35px #000a;
+ transition:.3s;
+}
+.catalog:before{
+ content:"";
+ position:absolute;
+ width:240px;height:240px;
+ border-radius:50%;
+ top:-115px;right:-110px;
+ background:radial-gradient(circle,#ffffff55,transparent 70%);
+}
+.catalog:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(125deg,#ffffff22,transparent 35%,transparent 70%,#ffffff12);
+ pointer-events:none;
+}
+.catalog:hover{
+ transform:translateY(-8px);
+ border-color:#fff;
+ box-shadow:0 20px 50px #8799b533;
+}
+.number{
+ color:#c6ced9;
+ font-size:12px;
+ letter-spacing:3px;
+}
+.symbol{
+ font-size:75px;
+ margin-top:42px;
+ filter:drop-shadow(0 10px 12px #0009);
+}
+.catalog h3{
+ font-size:21px;
+ letter-spacing:2px;
+ margin:20px 0 8px;
+}
+.catalog p{
+ color:#c0c6d0;
+ font-size:12px;
+}
+.open{
+ position:absolute;
+ bottom:20px;
+ right:20px;
+ color:#fff;
+ font-size:20px;
+}
+.search{
+ width:100%;
+ padding:17px 20px;
+ border-radius:12px;
+ background:#151a22;
+ border:1px solid #ffffff25;
+ color:white;
+ outline:none;
+ font-size:14px;
+ margin-bottom:15px;
+}
+.search:focus{border-color:#b9c5d7}
+.footer{
+ text-align:center;
+ color:#677180;
+ font-size:11px;
+ letter-spacing:3px;
+ padding:35px 10px;
+ border-top:1px solid #ffffff15;
+}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#000c;
+ backdrop-filter:blur(12px);
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.modal-box{
+ width:100%;
+ max-width:450px;
+ padding:30px;
+ background:linear-gradient(145deg,#343b46,#10141b 70%);
+ border:1px solid #ffffff55;
+ border-radius:20px;
+ box-shadow:0 20px 70px #000;
+}
+.modal-box h2{letter-spacing:2px}
+.modal-box p{color:#aab3c0;line-height:1.6}
+.close{
+ float:right;
+ border:0;
+ color:white;
+ background:#ffffff18;
+ border-radius:8px;
+ padding:9px 13px;
+ cursor:pointer;
+}
+@media(max-width:600px){
+ header{height:65px;padding:0 20px}
+ main{padding:48px 20px}
+ .catalog{flex-basis:220px;height:295px}
+ .status{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">SEMOCHKA</div>
+ <div class="status">DIGITAL SPACE · 001</div>
+</header>
+
+<main>
+ <div class="eyebrow">WELCOME TO YOUR DIGITAL WORLD</div>
+ <h1>CHROME<br>SPACE.</h1>
+ <p class="subtitle">
+ Единое пространство цифровых коллекций.
+ Исследуй каталоги, открывай материалы
+ и находи то, что тебе нужно.
+ </p>
+
+ <div class="line"></div>
+
+ <div class="section-head">
+  <h2>КАТАЛОГИ</h2>
+  <span class="count">COLLECTIONS / 04</span>
+ </div>
+
+ <input class="search" id="search"
+ placeholder="⌕  Поиск по каталогам..."
+ oninput="filterCards()">
+
+ <div class="carousel" id="carousel">
+
+  <article class="catalog" data-name="редкие">
+   <div class="number">COLLECTION / 001</div>
+   <div class="symbol">◈</div>
+   <h3>РЕДКИЕ</h3>
+   <p>Особенные цифровые материалы</p>
+   <div class="open">↗</div>
+  </article>
+
+  <article class="catalog" data-name="сверхредкие">
+   <div class="number">COLLECTION / 002</div>
+   <div class="symbol">✧</div>
+   <h3>СВЕРХРЕДКИЕ</h3>
+   <p>Эксклюзивные коллекции</p>
+   <div class="open">↗</div>
+  </article>
+
+  <article class="catalog" data-name="эпические">
+   <div class="number">COLLECTION / 003</div>
+   <div class="symbol">⬡</div>
+   <h3>ЭПИЧЕСКИЕ</h3>
+   <p>Большие цифровые собрания</p>
+   <div class="open">↗</div>
+  </article>
+
+  <article class="catalog" data-name="мифические">
+   <div class="number">COLLECTION / 004</div>
+   <div class="symbol">✺</div>
+   <h3>МИФИЧЕСКИЕ</h3>
+   <p>Уникальные материалы</p>
+   <div class="open">↗</div>
+  </article>
+
+ </div>
+</main>
+
+<div class="footer">
+ SEMOCHKA © 2026 · DIGITAL COLLECTION
+</div>
+
+<div class="modal" id="modal" onclick="closeModal(event)">
+ <div class="modal-box">
+  <button class="close" onclick="hideModal()">✕</button>
+  <div class="eyebrow">COLLECTION DETAILS</div>
+  <h2 id="modalTitle"></h2>
+  <p>Этот каталог подготовлен для будущего наполнения файлами.</p>
+  <p style="font-size:11px">SEMOCHKA DIGITAL SPACE</p>
+ </div>
+</div>
+
+<script>
+const cards=document.querySelectorAll('.catalog');
+
+cards.forEach(card=>{
+ card.addEventListener('click',()=>{
+  document.getElementById('modalTitle').textContent=
+   card.dataset.name.toUpperCase();
+  document.getElementById('modal').style.display='flex';
+ });
+});
+
+function hideModal(){
+ document.getElementById('modal').style.display='none';
+}
+
+function closeModal(event){
+ if(event.target.id==='modal') hideModal();
+}
+
+function filterCards(){
+ const value=document.getElementById('search').value.toLowerCase();
+ cards.forEach(card=>{
+  card.style.display=
+   card.dataset.name.includes(value)?'':'none';
+ });
+}
+</script>
+</body>
+</html>
